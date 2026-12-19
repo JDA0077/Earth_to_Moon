@@ -1,5 +1,5 @@
 %% KENNEDY SPACE CENTER -> MOON, DIRECT. Real Moon and Sun, real dates, launch window, full navigation errors.
-% Base MATLAB only, no toolboxes. Keep ephem_2027.csv (JPL DE421 Moon and Sun, hourly) in the same folder.
+% Base MATLAB only, no toolboxes.  ephem_2027.csv (JPL DE421 Moon and Sun, hourly) in the same folder.
 % Units: km, s. Axes: Earth-centred GCRF (inertial). Time t = UTC seconds since 2027-01-01 00:00.
 clear; clc; close all
 nMC = 0;             % set to 40 to also fly 40 missions with different random errors (takes a while)
@@ -88,7 +88,7 @@ end
 F.tl = x0.tl;  F.t0 = D.t0;  F.te = r.te;  F.dv = r.dvs;  F.before = r.before;  F.orbit = r.orbit;  F.tcm = r.tcm;  F.poserr = r.poserr;  F.err = r.log(:,[1 8 9]);
 save('flight_moon.mat', 'F', '-v7');
 
-%% STEP 9  MONTE CARLO (optional)
+%% STEP 9  MONTE CARLO 
 if nMC > 0
     A = zeros(nMC, 6);
     for k = 1:nMC, q = fly(D, S, true, false, c); A(k,:) = [q.before(1), q.tcm, q.poserr, q.orbit(1:2), q.nees]; end
@@ -127,7 +127,7 @@ legend('spacecraft', 'Moon', 'Earth', 'Location', 'southwest'); title('Path seen
 subplot(2,2,4); dd = (L(:,1) - L(1,1))/c.DAY; semilogy(dd, L(:,8), dd, 3*L(:,9)); grid on
 legend('true position error', '3 sigma from the filter'); title('Kalman filter: error against its own bound'); xlabel('days after reaching orbit'); ylabel('[km]');
 
-%% ======================== FUNCTIONS (MATLAB wants them at the end of a script) ========================
+%% ======================== FUNCTIONS ========================
 function s = utc(t), s = datestr(datenum(2027, 1, 1) + t/86400, 'dd mmm yyyy HH:MM'); end
 function u = unit(v), u = v/sqrt(sum(v.^2)); end
 function M = R1(a), M = [1 0 0; 0 cos(a) sin(a); 0 -sin(a) cos(a)]; end
